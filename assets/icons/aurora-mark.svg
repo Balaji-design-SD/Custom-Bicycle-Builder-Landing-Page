@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Aurora Cycles geometric bicycle wheel emblem">
+  <circle cx="20" cy="40" r="14" stroke="#111111" stroke-width="3"/>
+  <circle cx="46" cy="40" r="14" stroke="#111111" stroke-width="3"/>
+  <path d="M20 40 L31 20 L46 40 M31 20 L25 20 M31 20 L41 26" stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="20" cy="40" r="2.5" fill="#111111"/>
+  <circle cx="46" cy="40" r="2.5" fill="#111111"/>
+</svg>

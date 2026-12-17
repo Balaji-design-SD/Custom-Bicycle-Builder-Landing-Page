@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aurora Cycles Custom Bicycle Builder — configure frame geometry, drivetrain, wheelset, and accessories with precision.">
+    <title>Aurora Cycles | Custom Bicycle Builder</title>
+    <link rel="icon" type="image/svg+xml" href="assets/icons/aurora-mark.svg">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/bicycle.js" defer></script>
+    <script src="js/validation.js" defer></script>
+    <script src="js/storage.js" defer></script>
+    <script src="js/app.js" defer></script>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Global Loading Indicator for Slow 3G / Async Operations -->
+    <div id="loading-indicator" class="loading-indicator" role="status" aria-live="polite" hidden>
+        <div class="loading-card">
+            <span class="spinner" aria-hidden="true"></span>
+            <p id="loading-message" class="loading-message">Loading bicycle catalog...</p>
+        </div>
+    </div>
+
+    <!-- Header / Navigation -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="#hero" class="brand">
+                <img src="assets/icons/aurora-mark.svg" alt="" width="32" height="32" aria-hidden="true">
+                <span class="brand-text">
+                    <span class="brand-name">AURORA CYCLES</span>
+                    <span class="brand-tag">CUSTOM BICYCLE BUILDER</span>
+                </span>
+            </a>
+
+            <button
+                type="button"
+                id="nav-toggle"
+                class="nav-toggle"
+                aria-expanded="false"
+                aria-controls="primary-nav"
+                aria-label="Toggle navigation menu"
+            >
+                <span class="nav-toggle-bar" aria-hidden="true"></span>
+                <span class="nav-toggle-bar" aria-hidden="true"></span>
+                <span class="nav-toggle-bar" aria-hidden="true"></span>
+            </button>
+
+            <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
+                <ul class="nav-list">
+                    <li><a href="#hero" class="nav-link">Home</a></li>
+                    <li><a href="#models-section" class="nav-link">Models</a></li>
+                    <li><a href="#builder-section" class="nav-link">Builder</a></li>
+                    <li><a href="#customer-section" class="nav-link">Customer Info</a></li>
+                    <li><a href="#summary-section" class="nav-link">Summary</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <a href="#summary-section" id="saved-count-link" class="btn btn-outline btn-sm" aria-label="View saved builds">
+                    Saved (<span id="saved-count">0</span>)
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section id="hero" class="hero" aria-labelledby="hero-heading">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <p class="eyebrow">ENG-18575 &middot; SHOWROOM &amp; CLIENT CONFIGURATOR</p>
+                    <h1 id="hero-heading">Precision-Built Bicycles, Tailored to Your Ride.</h1>
+                    <p class="hero-description">
+                        Configure your frame geometry, drivetrain, wheelset, and finishing components
+                        in one structured workspace. Designed for clarity, accuracy, and fast showroom handoff.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#models-section" id="start-builder-cta" class="btn btn-primary">
+                            Start Building Your Bicycle
+                        </a>
+                        <a href="#builder-section" class="btn btn-outline">
+                            Jump to Configuration
+                        </a>
+                    </div>
+                </div>
+
+                <figure class="hero-media">
+                    <img
+                        src="assets/images/hero-bicycle.jpg"
+                        alt="Monochrome road bicycle photographed on an open asphalt road showing precision frame geometry"
+                        width="1400"
+                        height="933"
+                    >
+                    <figcaption class="hero-caption">
+                        Aurora Cycles Studio Series &mdash; Sample Reference Photography
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- Search & Model Selection Section -->
+        <section id="models-section" class="section section-alt" aria-labelledby="models-heading">
+            <div class="container">
+                <div class="section-header">
+                    <p class="eyebrow">STEP 01 &middot; BASE MODEL</p>
+                    <h2 id="models-heading">Select Your Bicycle Model</h2>
+                    <p class="section-subtitle">
+                        Search or filter our sample catalogue below to choose a base frame for customization.
+                    </p>
+                </div>
+
+                <div class="search-toolbar" role="search" aria-label="Search and filter bicycle models">
+                    <div class="search-field">
+                        <label for="model-search">Search Models</label>
+                        <input
+                            type="search"
+                            id="model-search"
+                            name="modelSearch"
+                            placeholder="Search by name, terrain, or material..."
+                            autocomplete="off"
+                        >
+                    </div>
+
+                    <div class="filter-field">
+                        <label for="category-filter">Category</label>
+                        <select id="category-filter" name="categoryFilter">
+                            <option value="all">All Categories</option>
+                            <option value="Road">Road</option>
+                            <option value="Mountain">Mountain</option>
+                            <option value="City">City</option>
+                            <option value="Gravel">Gravel</option>
+                        </select>
+                    </div>
+
+                    <div class="toolbar-action">
+                        <button type="button" id="clear-search-btn" class="btn btn-outline">
+                            Reset Search
+                        </button>
+                    </div>
+                </div>
+
+                <div id="model-results" class="model-grid" aria-live="polite" aria-busy="false">
+                    <!-- Populated dynamically by js/app.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Bicycle Builder Interface -->
+        <section id="builder-section" class="section" aria-labelledby="builder-heading">
+            <div class="container">
+                <div class="section-header">
+                    <p class="eyebrow">STEP 02 &middot; CUSTOMIZATION</p>
+                    <h2 id="builder-heading">Configure Components &amp; Finish</h2>
+                    <p class="section-subtitle">
+                        Personalize each subsystem. Pricing and specifications update automatically.
+                    </p>
+                </div>
+
+                <div class="builder-layout">
+                    <div class="builder-controls" id="builder-controls">
+                        <div class="selected-model-banner" id="selected-model-banner" aria-live="polite">
+                            <span class="banner-label">Active Base Model:</span>
+                            <strong id="active-model-name">None selected</strong>
+                        </div>
+
+                        <!-- Group 1: Frameset & Finish -->
+                        <fieldset class="config-group">
+                            <legend>Frameset &amp; Finish</legend>
+                            <div class="config-grid">
+                                <div class="form-field">
+                                    <label for="option-frame-size">Frame Size</label>
+                                    <select id="option-frame-size" name="frameSize"></select>
+                                </div>
+                                <div class="form-field">
+                                    <label for="option-frame-color">Frame Color</label>
+                                    <select id="option-frame-color" name="frameColor"></select>
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <!-- Group 2: Drivetrain & Wheelset -->
+                        <fieldset class="config-group">
+                            <legend>Drivetrain &amp; Wheelset</legend>
+                            <div class="config-grid">
+                                <div class="form-field">
+                                    <label for="option-drivetrain">Drivetrain</label>
+                                    <select id="option-drivetrain" name="drivetrain"></select>
+                                </div>
+                                <div class="form-field">
+                                    <label for="option-wheelset">Wheelset</label>
+                                    <select id="option-wheelset" name="wheelset"></select>
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <!-- Group 3: Contact Points & Braking -->
+                        <fieldset class="config-group">
+                            <legend>Saddle &amp; Braking System</legend>
+                            <div class="config-grid">
+                                <div class="form-field">
+                                    <label for="option-saddle">Saddle</label>
+                                    <select id="option-saddle" name="saddle"></select>
+                                </div>
+                                <div class="form-field">
+                                    <label for="option-brakes">Brake System</label>
+                                    <select id="option-brakes" name="brakes"></select>
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <!-- Group 4: Accessories & Frame Engraving -->
+                        <fieldset class="config-group">
+                            <legend>Accessories &amp; Personalization</legend>
+                            <div id="accessories-list" class="checkbox-grid" role="group" aria-label="Optional accessories">
+                                <!-- Populated dynamically by js/app.js -->
+                            </div>
+                            <div class="form-field engraving-field">
+                                <label for="frame-engraving">Custom Frame Engraving (Optional, max 24 chars)</label>
+                                <input
+                                    type="text"
+                                    id="frame-engraving"
+                                    name="frameEngraving"
+                                    maxlength="24"
+                                    placeholder="e.g. AURORA-01"
+                                    autocomplete="off"
+                                >
+                            </div>
+                        </fieldset>
+
+                        <div class="builder-footer-actions">
+                            <button type="button" id="reset-builder-btn" class="btn btn-outline">
+                                Reset Configuration
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Live Specification Preview -->
+                    <aside class="spec-preview" aria-labelledby="spec-preview-heading">
+                        <h3 id="spec-preview-heading">Live Specification</h3>
+                        <div id="live-spec-content" class="spec-list" aria-live="polite">
+                            <!-- Populated dynamically by js/app.js -->
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- Customer Information & Form Validation -->
+        <section id="customer-section" class="section section-alt" aria-labelledby="customer-heading">
+            <div class="container">
+                <div class="section-header">
+                    <p class="eyebrow">STEP 03 &middot; CUSTOMER DETAILS</p>
+                    <h2 id="customer-heading">Prepare Your Build Order</h2>
+                    <p class="section-subtitle">
+                        All fields marked with <span aria-hidden="true">*</span><span class="sr-only">an asterisk</span> are required.
+                    </p>
+                </div>
+
+                <div id="form-status-banner" class="status-banner" role="alert" aria-live="assertive" hidden></div>
+
+                <form id="order-form" class="order-form" novalidate>
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label for="customer-name">Full Name <span aria-hidden="true">*</span></label>
+                            <input
+                                type="text"
+                                id="customer-name"
+                                name="customerName"
+                                autocomplete="name"
+                                required
+                                placeholder="Enter full name"
+                            >
+                        </div>
+
+                        <div class="form-field">
+                            <label for="customer-email">Email Address <span aria-hidden="true">*</span></label>
+                            <input
+                                type="email"
+                                id="customer-email"
+                                name="customerEmail"
+                                autocomplete="email"
+                                required
+                                placeholder="name@example.com"
+                            >
+                        </div>
+
+                        <div class="form-field">
+                            <label for="customer-phone">Phone Number <span aria-hidden="true">*</span></label>
+                            <input
+                                type="tel"
+                                id="customer-phone"
+                                name="customerPhone"
+                                autocomplete="tel"
+                                required
+                                placeholder="+91 98765 43210"
+                            >
+                        </div>
+
+                        <div class="form-field">
+                            <label for="showroom-branch">Showroom / Delivery Preference <span aria-hidden="true">*</span></label>
+                            <select id="showroom-branch" name="showroomBranch" required>
+                                <option value="">Select a showroom or delivery option</option>
+                                <option value="Central Flagship Showroom">Central Flagship Showroom</option>
+                                <option value="North Tech Park Studio">North Tech Park Studio</option>
+                                <option value="Direct Home Delivery">Direct Home Delivery</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="order-notes">Fitting &amp; Delivery Notes (Optional)</label>
+                        <textarea
+                            id="order-notes"
+                            name="orderNotes"
+                            rows="3"
+                            maxlength="300"
+                            placeholder="Any posture, handlebar height, or delivery timing preferences..."
+                        ></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" id="submit-order-btn" class="btn btn-primary">
+                            Confirm &amp; Save Build
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Build Summary & Saved Builds -->
+        <section id="summary-section" class="section" aria-labelledby="summary-heading">
+            <div class="container">
+                <div class="section-header">
+                    <p class="eyebrow">STEP 04 &middot; OVERVIEW</p>
+                    <h2 id="summary-heading">Build Summary &amp; Saved Orders</h2>
+                    <p class="section-subtitle">
+                        Review your active build receipt and locally saved configurations.
+                    </p>
+                </div>
+
+                <div class="summary-grid">
+                    <div class="summary-card" id="order-confirmation" aria-live="polite">
+                        <h3>Latest Build Confirmation</h3>
+                        <p class="empty-message">No data found</p>
+                    </div>
+
+                    <div class="summary-card">
+                        <div class="saved-header">
+                            <h3>Saved Builds on This Device</h3>
+                            <button type="button" id="clear-saved-btn" class="btn btn-outline btn-sm">
+                                Clear Saved
+                            </button>
+                        </div>
+                        <div id="saved-orders-list" aria-live="polite">
+                            <p class="empty-message">No data found</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <strong>AURORA CYCLES</strong>
+                <span>Custom Bicycle Builder &middot; Ticket ENG-18575</span>
+            </div>
+            <p class="footer-note">
+                Sample configuration catalogue for demonstration. All data is stored locally in your browser.
+            </p>
+            <p class="footer-copy">&copy; 2026 Aurora Cycles. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
